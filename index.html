@@ -67,6 +67,7 @@
       border: 1px solid transparent; border-radius: 7px; padding: 12px 19px;
       font-size: .9rem; font-weight: 700; line-height: 1.15; transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
     }
+    .btn:disabled { opacity: .7; cursor: wait; }
     .btn:hover { transform: translateY(-2px); }
     .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 3px solid rgba(234, 88, 12, .45); outline-offset: 3px;
@@ -551,7 +552,7 @@
                 <button class="btn btn-light" type="submit" name="channel" value="email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send via Email</button>
               </div>
               <button class="btn btn-light copy-button" type="button" style="width:100%;margin-top:9px"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy Inquiry Details</button>
-              <p class="form-footnote">Submitting opens WhatsApp or your email app with the enquiry details ready to send.</p>
+              <p class="form-footnote">WhatsApp opens in a new tab. Email enquiries are sent securely from this page.</p>
             </form>
           </div>
         </div>
@@ -596,7 +597,7 @@
           <button class="btn btn-light" type="submit" name="channel" value="email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send via Email</button>
         </div>
         <button class="btn btn-light copy-button" type="button" style="width:100%;margin-top:9px"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy Inquiry Details</button>
-        <p class="modal-help">Your details are used only to prepare this enquiry on your device.</p>
+        <p class="modal-help">WhatsApp opens in a new tab. Email enquiries are sent securely from this page.</p>
       </form>
     </section>
   </div>
@@ -614,6 +615,12 @@
       EMAIL: "okharam8@gmail.com",
       ADDRESS: "110/112, Laxmi Building, Shop No. 8, 2nd Kumbarwada, Sant Sena Maharaja Marg, Girgaon, Mumbai, Maharashtra 400004",
       WORKING_HOURS: "Indian Standard Time (IST)"
+    };
+
+    const EMAILJS = {
+      SERVICE_ID: "service_ldkng16",
+      TEMPLATE_ID: "template_fc3r05a",
+      PUBLIC_KEY: "9HnAyGpr3ohXiIlag"
     };
 
     const PRODUCTS = [
@@ -786,16 +793,63 @@
       }
     }
 
+    async function sendEmailInquiry(form, details, button) {
+      const subject = `Inquiry for ${details.product} - ${BUSINESS.COMPANY_NAME}`;
+      const originalLabel = button.innerHTML;
+      button.disabled = true;
+      button.textContent = "Sending...";
+      try {
+        const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: EMAILJS.SERVICE_ID,
+            template_id: EMAILJS.TEMPLATE_ID,
+            user_id: EMAILJS.PUBLIC_KEY,
+            template_params: {
+              company_name: BUSINESS.COMPANY_NAME,
+              subject,
+              title: subject,
+              message: formatInquiry(details),
+              name: details.name,
+              from_name: details.name,
+              email: details.email,
+              reply_to: details.email || BUSINESS.EMAIL,
+              phone: details.phone,
+              product: details.product,
+              grade: details.grade || "Not specified",
+              size: details.size || "Not specified",
+              quantity: details.quantity || "Not specified",
+              notes: details.notes || "None"
+            }
+          })
+        });
+        if (!response.ok) {
+          const errorMessage = (await response.text()).trim();
+          throw new Error(errorMessage || `Email service returned ${response.status}.`);
+        }
+        showToast("Your inquiry email has been sent.");
+        if (form.id === "modalForm") closeInquiry();
+      } catch (error) {
+        console.error("Email inquiry failed:", error);
+        const message = error instanceof Error ? error.message : "Unknown email delivery error.";
+        showToast(`Email could not be sent: ${message}`);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = originalLabel;
+      }
+    }
+
     function submitInquiry(event) {
       event.preventDefault();
       const form = event.currentTarget;
       if (!form.reportValidity()) return;
       const details = getFormDetails(form);
-      const channel = event.submitter ? event.submitter.value : "whatsapp";
+      const button = event.submitter;
+      const channel = button ? button.value : "whatsapp";
       const body = formatInquiry(details);
       if (channel === "email") {
-        const subject = `Inquiry for ${details.product} - ${BUSINESS.COMPANY_NAME}`;
-        window.location.href = `mailto:${BUSINESS.EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (button) sendEmailInquiry(form, details, button);
         return;
       }
       const url = `https://wa.me/${waDigits}?text=${encodeURIComponent(body)}`;
