@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Santosh Metal India supplies quality-tested steel and metal products for industrial, construction and manufacturing needs across India.">
+  <title>Santosh Metal India | Steel & Metal Supply</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --slate-mid: #334155;
+      --muted: #64748b;
+      --silver: #f1f5f9;
+      --silver-dark: #cbd5e1;
+      --white: #fff;
+      --amber: #ea580c;
+      --amber-dark: #c2410c;
+      --green: #16a34a;
+      --line: #e2e8f0;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .11);
+      --radius: 16px;
+      --content: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--white);
+      font: 16px/1.6 "DM Sans", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    img, svg { display: block; }
+    .container { width: min(var(--content), calc(100% - 44px)); margin-inline: auto; }
+    .section { padding: 92px 0; }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 9px;
+      margin: 0 0 13px; color: var(--amber); font-size: .75rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    .section-kicker::before { width: 23px; height: 2px; background: currentColor; content: ""; }
+    .section-heading {
+      max-width: 700px; margin: 0; color: var(--navy);
+      font: 700 clamp(2.2rem, 4.2vw, 3.5rem)/1.04 "Barlow Condensed", sans-serif;
+      letter-spacing: -.025em;
+    }
+    .section-copy { max-width: 610px; margin: 16px 0 0; color: var(--muted); }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center; color: #fed7aa;
+      font-size: .77rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 2px; background: var(--amber); content: ""; }
+    .btn {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1px solid transparent; border-radius: 7px; padding: 12px 19px;
+      font-size: .9rem; font-weight: 700; line-height: 1.15; transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(234, 88, 12, .45); outline-offset: 3px;
+    }
+    .btn-primary { color: var(--white); background: var(--amber); box-shadow: 0 9px 22px rgba(234, 88, 12, .22); }
+    .btn-primary:hover { background: var(--amber-dark); }
+    .btn-outline { color: var(--white); border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.04); }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.72); }
+    .btn-whatsapp { color: var(--white); background: var(--green); }
+    .btn-whatsapp:hover { background: #15803d; }
+    .btn-light { color: var(--navy); background: var(--white); border-color: var(--line); }
+    .btn-light:hover { border-color: var(--silver-dark); background: var(--silver); }
+    .icon { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Navigation */
+    .site-header {
+      position: sticky; z-index: 20; top: 0; background: rgba(255,255,255,.97);
+      border-bottom: 1px solid rgba(203,213,225,.7); backdrop-filter: blur(14px);
+    }
+    .nav-wrap { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .brand-logo { display: block; width: 90px; height: 90px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 31px; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: #475569; font-size: .87rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-actions .btn { min-height: 43px; padding: 10px 16px; font-size: .83rem; }
+    .menu-toggle {
+      width: 43px; height: 43px; display: none; align-items: center; justify-content: center;
+      color: var(--navy); border: 1px solid var(--line); border-radius: 7px; background: var(--white);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden; min-height: 600px; display: flex; align-items: center;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(10,16,29,.94) 0%, rgba(15,23,42,.84) 52%, rgba(15,23,42,.54) 100%),
+        url("https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat;
+    }
+    .hero-inner { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 90px 0 96px; }
+    .hero-copy { max-width: 810px; }
+    .hero h1 {
+      max-width: 750px; margin: 20px 0 19px; font: 700 clamp(3.2rem, 6.7vw, 5.65rem)/.94 "Barlow Condensed", sans-serif;
+      letter-spacing: -.035em; text-transform: uppercase;
+    }
+    .hero h1 span { color: #fdba74; }
+    .hero-copy > p { max-width: 625px; margin: 0; color: #cbd5e1; font-size: 1.07rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .trust-strip { position: relative; z-index: 2; background: #f8fafc; border-bottom: 1px solid var(--line); }
+    .trust-items { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 83px; padding: 12px; color: #334155; font-size: .82rem; font-weight: 700; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-icon { width: 33px; height: 33px; display: grid; place-items: center; color: var(--amber); border-radius: 50%; background: #ffedd5; }
+    .trust-icon .icon { width: 17px; height: 17px; }
+
+    /* Product catalog */
+    .catalog { background: var(--white); }
+    .catalog-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
+    .catalog-head .section-copy { max-width: 560px; }
+    .catalog-controls { display: flex; flex-direction: column; gap: 17px; margin-bottom: 27px; }
+    .filter-list { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
+    .filter-btn { min-height: 39px; flex: 0 0 auto; padding: 8px 14px; color: #475569; border: 1px solid var(--line); border-radius: 100px; background: white; font-size: .78rem; font-weight: 700; transition: .2s; }
+    .filter-btn:hover, .filter-btn[aria-pressed="true"] { color: white; border-color: var(--navy); background: var(--navy); }
+    .search-wrap { position: relative; width: min(100%, 410px); }
+    .search-wrap .icon { position: absolute; top: 50%; left: 14px; color: #94a3b8; transform: translateY(-50%); }
+    .search-input { width: 100%; min-height: 46px; padding: 10px 14px 10px 43px; color: var(--navy); border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+    .search-input::placeholder { color: #94a3b8; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 19px; }
+    .product-card {
+      min-width: 0; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 11px;
+      background: var(--white); transition: transform .22s, box-shadow .22s, border-color .22s;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: #cbd5e1; box-shadow: 0 15px 34px rgba(15,23,42,.09); }
+    .product-art { position: relative; height: 151px; overflow: hidden; background: #e2e8f0; }
+    .product-art::after { position: absolute; inset: 0; pointer-events: none; content: ""; background: linear-gradient(180deg, rgba(15,23,42,.12), transparent 36%, rgba(15,23,42,.13)); }
+    .product-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .product-card:hover .product-art img { transform: scale(1.045); }
+    .product-category { position: absolute; z-index: 1; left: 12px; top: 12px; padding: 5px 8px; color: #334155; border: 1px solid rgba(203,213,225,.8); border-radius: 4px; background: rgba(255,255,255,.91); font-size: .62rem; font-weight: 700; letter-spacing: .04em; }
+    .product-info { flex: 1; display: flex; flex-direction: column; padding: 17px 17px 16px; }
+    .product-info h3 { margin: 0; font: 700 1.37rem/1.08 "Barlow Condensed", sans-serif; letter-spacing: .005em; }
+    .product-info p { min-height: 47px; margin: 9px 0 13px; color: var(--muted); font-size: .77rem; line-height: 1.5; }
+    .grade-list { display: flex; flex-wrap: wrap; gap: 5px; margin: auto 0 15px; }
+    .grade-badge { padding: 3px 7px; color: #475569; border-radius: 3px; background: #f1f5f9; font-size: .65rem; font-weight: 700; }
+    .product-info .btn { width: 100%; min-height: 41px; padding: 9px 10px; font-size: .77rem; }
+    .empty-state { grid-column: 1/-1; padding: 55px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--silver-dark); border-radius: 12px; }
+    .empty-state strong { display: block; margin-bottom: 7px; color: var(--navy); font-size: 1.05rem; }
+
+    /* About */
+    .about { color: var(--white); background: var(--navy); }
+    .about .section-heading { color: var(--white); }
+    .about .section-copy { color: #aebaca; }
+    .about-top { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 38px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .feature-card { min-height: 206px; padding: 23px; border: 1px solid rgba(203,213,225,.15); border-radius: 10px; background: rgba(255,255,255,.045); transition: background .2s, transform .2s; }
+    .feature-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.08); }
+    .feature-icon { width: 44px; height: 44px; display: grid; place-items: center; color: #fdba74; border: 1px solid rgba(253,186,116,.22); border-radius: 8px; background: rgba(234,88,12,.12); }
+    .feature-icon .icon { width: 22px; height: 22px; }
+    .feature-card h3 { margin: 18px 0 7px; font: 700 1.32rem/1.1 "Barlow Condensed", sans-serif; }
+    .feature-card p { margin: 0; color: #aebaca; font-size: .79rem; }
+    .industry-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; margin-top: 29px; padding-top: 23px; border-top: 1px solid rgba(203,213,225,.16); }
+    .industry-title { margin-right: 7px; color: #f8fafc; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .industry-tag { padding: 7px 11px; color: #cbd5e1; border: 1px solid rgba(203,213,225,.17); border-radius: 5px; font-size: .72rem; font-weight: 600; }
+
+    /* Contact */
+    .contact { background: var(--silver); }
+    .contact-head { margin-bottom: 35px; }
+    .contact-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 22px; align-items: stretch; }
+    .contact-card { overflow: hidden; position: relative; padding: 31px; color: white; border-radius: 12px; background: linear-gradient(145deg, #172338, #0f172a); }
+    .contact-card::after { position: absolute; right: -85px; bottom: -100px; width: 260px; height: 260px; content: ""; border: 1px solid rgba(203,213,225,.12); border-radius: 50%; box-shadow: 0 0 0 27px rgba(203,213,225,.025), 0 0 0 55px rgba(203,213,225,.025); }
+    .contact-card h3 { position: relative; z-index: 1; margin: 0 0 6px; font: 700 2rem/1 "Barlow Condensed", sans-serif; }
+    .contact-card > p { position: relative; z-index: 1; margin: 0 0 25px; color: #b7c2d0; font-size: .83rem; }
+    .contact-detail-list { position: relative; z-index: 1; display: grid; gap: 17px; margin: 0; padding: 0; list-style: none; }
+    .contact-detail { display: grid; grid-template-columns: 35px minmax(0,1fr); gap: 11px; align-items: start; }
+    .contact-detail .detail-icon { width: 34px; height: 34px; display: grid; place-items: center; color: #fdba74; border-radius: 7px; background: rgba(234,88,12,.14); }
+    .contact-detail .icon { width: 17px; height: 17px; }
+    .contact-detail strong { display: block; color: #fff; font-size: .74rem; }
+    .contact-detail a, .contact-detail span { display: block; margin-top: 2px; color: #cbd5e1; font-size: .77rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .contact-detail a:hover { color: #fdba74; }
+    .contact-form-card { padding: 30px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; box-shadow: 0 9px 28px rgba(15,23,42,.045); }
+    .form-heading { margin: 0; font: 700 1.8rem/1.1 "Barlow Condensed", sans-serif; }
+    .form-subheading { margin: 7px 0 20px; color: var(--muted); font-size: .81rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px 15px; }
+    .field { min-width: 0; }
+    .field-full { grid-column: 1/-1; }
+    .field label { display: block; margin: 0 0 6px; color: #334155; font-size: .73rem; font-weight: 700; }
+    .required-mark { color: var(--amber); }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 43px; padding: 10px 11px; color: var(--navy); border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; font-size: .8rem;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #94a3b8; }
+    .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 17px; }
+    .form-actions .btn { min-height: 44px; padding: 10px 12px; font-size: .77rem; }
+    .form-footnote { margin: 11px 0 0; color: #94a3b8; font-size: .68rem; }
+
+    /* Footer and floating action */
+    .site-footer { color: #cbd5e1; background: #080e1a; }
+    .footer-main { display: grid; grid-template-columns: 1.3fr .8fr .9fr 1fr; gap: 38px; padding: 56px 0 42px; }
+    .footer-logo-plate { width: 146px; height: 146px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: white; }
+    .footer-logo-plate .brand-logo { width: 138px; height: 138px; }
+    .footer-brand p { max-width: 290px; margin: 17px 0 0; color: #94a3b8; font-size: .78rem; }
+    .footer-col h3 { margin: 4px 0 15px; color: white; font-size: .79rem; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-col ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .footer-col a, .footer-col li { color: #aebaca; font-size: .75rem; overflow-wrap: anywhere; }
+    .footer-col a:hover { color: #fdba74; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; color: #7d8ba0; border-top: 1px solid rgba(203,213,225,.12); font-size: .7rem; }
+    .floating-wa {
+      position: fixed; z-index: 15; right: 22px; bottom: 22px; width: 58px; height: 58px; display: grid; place-items: center;
+      color: white; border: 3px solid white; border-radius: 50%; background: var(--green); box-shadow: 0 8px 24px rgba(15,23,42,.25); transition: transform .2s, background .2s;
+    }
+    .floating-wa:hover { transform: translateY(-3px) scale(1.03); background: #15803d; }
+    .floating-wa .icon { width: 28px; height: 28px; }
+
+    /* Inquiry modal */
+    .modal-backdrop {
+      position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; overflow: auto; padding: 20px;
+      background: rgba(2,6,23,.68); backdrop-filter: blur(4px);
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .inquiry-modal { position: relative; width: min(760px, 100%); max-height: min(92vh, 900px); overflow: auto; border-radius: 13px; background: white; box-shadow: 0 30px 90px rgba(0,0,0,.32); }
+    .modal-head { position: sticky; z-index: 2; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 23px 27px 19px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.97); }
+    .modal-head .section-kicker { margin-bottom: 7px; font-size: .66rem; }
+    .modal-title { margin: 0; font: 700 2rem/1 "Barlow Condensed", sans-serif; }
+    .modal-close { width: 37px; height: 37px; display: grid; place-items: center; flex: 0 0 auto; color: #475569; border: 1px solid var(--line); border-radius: 6px; background: white; }
+    .modal-close:hover { background: var(--silver); }
+    .modal-form { padding: 21px 27px 25px; }
+    .modal-form .form-grid { gap: 13px 16px; }
+    .modal-form .form-actions { margin-top: 18px; }
+    .modal-help { margin: 14px 0 0; color: #64748b; font-size: .72rem; text-align: center; }
+    .toast {
+      position: fixed; z-index: 60; left: 50%; bottom: 25px; max-width: calc(100% - 36px); padding: 12px 18px; color: white;
+      border-radius: 7px; background: var(--navy); box-shadow: var(--shadow); font-size: .83rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 980px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 80px; }
+      .container { width: min(var(--content), calc(100% - 34px)); }
+      .section { padding: 72px 0; }
+      .nav-wrap { min-height: 80px; gap: 12px; }
+      .brand-logo { width: 74px; height: 74px; }
+      .nav-actions { margin-left: auto; }
+      .nav-actions .btn { min-height: 40px; padding: 9px 12px; font-size: .76rem; }
+      .menu-toggle { display: flex; }
+      .nav-links {
+        position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 17px 15px;
+        border-bottom: 1px solid var(--line); background: white; box-shadow: 0 14px 18px rgba(15,23,42,.08);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links li a { display: block; padding: 12px 4px; border-bottom: 1px solid #f1f5f9; }
+      .hero { min-height: 0; }
+      .hero-inner { padding: 72px 0 60px; }
+      .hero h1 { max-width: 660px; font-size: clamp(3.35rem, 11vw, 5rem); }
+      .trust-item { justify-content: flex-start; min-height: 72px; font-size: .72rem; }
+      .trust-icon { width: 29px; height: 29px; }
+      .catalog-head, .about-top { display: block; }
+      .catalog-head .section-copy { margin-top: 12px; }
+      .search-wrap { width: 100%; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+      .product-art { height: 132px; }
+      .product-info { padding: 14px; }
+      .product-info p { min-height: 0; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-card { padding: 26px; }
+      .footer-main { gap: 28px 20px; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 30px); }
+      .nav-actions { gap: 7px; }
+      .nav-actions .btn { font-size: .7rem; padding: 8px 10px; }
+      .menu-toggle { width: 39px; height: 39px; }
+      .hero h1 { font-size: clamp(3rem, 13vw, 4.1rem); }
+      .hero-copy > p { font-size: .94rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .trust-items { grid-template-columns: 1fr 1fr; }
+      .trust-item { padding: 10px 4px; gap: 8px; font-size: .67rem; }
+      .trust-item:nth-child(3) { border-left: 0; }
+      .trust-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .product-grid { gap: 10px; }
+      .product-art { height: 110px; }
+      .product-category { top: 7px; left: 7px; font-size: .54rem; }
+      .product-info { padding: 11px; }
+      .product-info h3 { font-size: 1.18rem; }
+      .product-info p { font-size: .71rem; }
+      .grade-badge { font-size: .58rem; }
+      .product-info .btn { min-height: 38px; font-size: .68rem; }
+      .feature-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .feature-card { min-height: 190px; padding: 16px; }
+      .feature-card h3 { font-size: 1.18rem; }
+      .industry-strip { gap: 7px; }
+      .industry-title { width: 100%; }
+      .industry-tag { padding: 6px 8px; font-size: .66rem; }
+      .form-grid { grid-template-columns: 1fr; gap: 11px; }
+      .field-full { grid-column: auto; }
+      .contact-form-card { padding: 21px 17px; }
+      .form-actions { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { display: block; }
+      .footer-bottom span { display: block; margin-top: 3px; }
+      .floating-wa { right: 14px; bottom: 14px; width: 53px; height: 53px; }
+      .modal-backdrop { padding: 9px; }
+      .inquiry-modal { max-height: 96vh; }
+      .modal-head { padding: 18px 17px 15px; }
+      .modal-title { font-size: 1.75rem; }
+      .modal-form { padding: 16px 17px 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sr-only" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v12H3zM14 10h4l3 3v5h-7z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 1.7L7.1 10.4a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.7-.6l3.1.5a2 2 0 0 1 2.2 2.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-range" viewBox="0 0 24 24"><path d="M4 19V5h3l5 7 5-7h3v14h-3V10l-5 7-5-7v9z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m8.2 13-1.2 9 5-3 5 3-1.2-9"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13 21l-10-10V3h8z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 100 70"><rect x="12" y="10" width="76" height="9" rx="4" fill="currentColor"/><rect x="12" y="30" width="76" height="9" rx="4" fill="currentColor" opacity=".8"/><rect x="12" y="50" width="76" height="9" rx="4" fill="currentColor" opacity=".6"/></symbol>
+    <symbol id="i-pipe" viewBox="0 0 100 70"><ellipse cx="22" cy="35" rx="12" ry="19" fill="none" stroke="currentColor" stroke-width="8"/><path d="M22 16h52c7 0 13 8 13 19S81 54 74 54H22" fill="none" stroke="currentColor" stroke-width="8"/><ellipse cx="74" cy="35" rx="12" ry="19" fill="none" stroke="currentColor" stroke-width="8"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 100 70"><path d="m12 20 62-9 15 8-62 10zM12 20v33l15 8V29M27 29l62-10v33L27 61" fill="currentColor" opacity=".68"/><path d="m12 20 62-9 15 8-62 10z" fill="currentColor"/></symbol>
+    <symbol id="i-flange" viewBox="0 0 100 70"><ellipse cx="32" cy="35" rx="23" ry="27" fill="currentColor" opacity=".52"/><ellipse cx="32" cy="35" rx="10" ry="13" fill="#e8edf3"/><path d="M32 22h45a12 13 0 0 1 0 26H32" fill="none" stroke="currentColor" stroke-width="9"/><ellipse cx="77" cy="35" rx="11" ry="13" fill="none" stroke="currentColor" stroke-width="8"/></symbol>
+    <symbol id="i-structural" viewBox="0 0 100 70"><path d="M20 12h60v9H56v28h24v9H20v-9h24V21H20z" fill="currentColor"/></symbol>
+    <symbol id="i-fastener" viewBox="0 0 100 70"><path d="m20 24 12-12 12 12-5 5v27H25V29zM48 30h39v10H48z" fill="currentColor"/><path d="M55 30v10m8-10v10m8-10v10m8-10v10" stroke="#e8edf3" stroke-width="2"/></symbol>
+    <symbol id="i-fitting" viewBox="0 0 100 70"><path d="M19 11h20v19h22V11h20v26a13 13 0 0 1-13 13H39v9H19V37a7 7 0 0 1 7-7h13" fill="currentColor" opacity=".8"/><path d="M29 12v15m42-15v13" stroke="#e8edf3" stroke-width="3"/></symbol>
+    <defs>
+      <linearGradient id="product-steel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fafc"/><stop offset=".24" stop-color="#94a3b8"/><stop offset=".52" stop-color="#e2e8f0"/><stop offset=".76" stop-color="#64748b"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
+      <linearGradient id="product-side" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+      <linearGradient id="product-light" x1="0" x2="1"><stop stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f8fafc"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+    </defs>
+    <symbol id="product-round-rods" viewBox="0 0 240 150">
+      <path d="M34 99 174 59l31 15L65 116z" fill="url(#product-steel)"/><path d="m34 99 31 17v12l-31-18z" fill="#64748b"/><path d="m65 116 140-42v12L65 128z" fill="#475569"/>
+      <path d="M30 71 170 31l31 15L61 87z" fill="url(#product-light)"/><path d="m30 71 31 16v12L30 83z" fill="#64748b"/><path d="m61 87 140-41v12L61 99z" fill="url(#product-side)"/>
+      <path d="M48 43 178 6l28 14L76 58z" fill="url(#product-steel)"/><path d="m48 43 28 15v12L48 55z" fill="#64748b"/><path d="m76 58 130-38v11L76 70z" fill="#475569"/>
+    </symbol>
+    <symbol id="product-square-bars" viewBox="0 0 240 150">
+      <path d="m26 91 143-39 44 22-143 42z" fill="url(#product-light)"/><path d="m26 91 44 25v15L26 106z" fill="#64748b"/><path d="m70 116 143-42v15L70 131z" fill="url(#product-side)"/>
+      <path d="m38 58 143-40 32 18L70 76z" fill="url(#product-steel)"/><path d="m38 58 32 18v15L38 73z" fill="#475569"/><path d="m70 76 143-40v15L70 91z" fill="#334155"/>
+      <path d="m34 40 136-37 23 12L57 53z" fill="url(#product-light)"/><path d="m57 53 136-38v10L57 63z" fill="#64748b"/>
+    </symbol>
+    <symbol id="product-hex-bars" viewBox="0 0 240 150">
+      <path d="m33 95 132-38 27 15-132 39z" fill="url(#product-steel)"/><path d="m33 95 27 16v13L33 108z" fill="#64748b"/><path d="m60 111 132-39v13L60 124z" fill="#475569"/>
+      <path d="m38 58 124-36 30 17L68 76z" fill="url(#product-light)"/><path d="m38 58 30 18v13L38 75z" fill="#64748b"/><path d="m68 76 124-37v13L68 89z" fill="url(#product-side)"/>
+      <path d="m42 36 13-8 13 8v15l-13 8-13-8z" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/><path d="m42 36 13 8v15l-13-8z" fill="#64748b"/>
+    </symbol>
+    <symbol id="product-seamless-pipes" viewBox="0 0 240 150">
+      <path d="M42 41h141v30H42z" fill="url(#product-steel)"/><ellipse cx="42" cy="56" rx="15" ry="25" fill="#e2e8f0" stroke="#64748b" stroke-width="5"/><ellipse cx="42" cy="56" rx="7" ry="14" fill="#526174"/><path d="M183 41c9 0 15 7 15 15s-6 15-15 15z" fill="#64748b"/>
+      <path d="M61 79h128v27H61z" fill="url(#product-side)"/><ellipse cx="61" cy="92.5" rx="13" ry="22" fill="#cbd5e1" stroke="#526174" stroke-width="5"/><ellipse cx="61" cy="92.5" rx="6" ry="12" fill="#475569"/><path d="M189 79c8 0 13 6 13 13.5s-5 13.5-13 13.5z" fill="#334155"/>
+    </symbol>
+    <symbol id="product-erw-pipes" viewBox="0 0 240 150">
+      <path d="M38 43h151v31H38z" fill="url(#product-light)"/><ellipse cx="38" cy="58.5" rx="15" ry="25" fill="#e2e8f0" stroke="#64748b" stroke-width="5"/><ellipse cx="38" cy="58.5" rx="7" ry="14" fill="#526174"/><path d="M57 45h130" stroke="#fff" stroke-width="3"/><path d="M189 43c9 0 14 7 14 15.5S198 74 189 74z" fill="#64748b"/>
+      <path d="M64 83h120v25H64z" fill="url(#product-steel)"/><ellipse cx="64" cy="95.5" rx="12" ry="20" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/><ellipse cx="64" cy="95.5" rx="5" ry="11" fill="#526174"/><path d="M184 83c7 0 12 5 12 12.5S191 108 184 108z" fill="#475569"/>
+    </symbol>
+    <symbol id="product-stainless-tubes" viewBox="0 0 240 150">
+      <path d="M44 41h142v18H44z" fill="url(#product-light)"/><ellipse cx="44" cy="50" rx="10" ry="16" fill="#f8fafc" stroke="#64748b" stroke-width="4"/><ellipse cx="44" cy="50" rx="4" ry="8" fill="#526174"/>
+      <path d="M57 66h135v18H57z" fill="url(#product-steel)"/><ellipse cx="57" cy="75" rx="10" ry="16" fill="#f8fafc" stroke="#64748b" stroke-width="4"/><ellipse cx="57" cy="75" rx="4" ry="8" fill="#526174"/>
+      <path d="M38 91h148v18H38z" fill="url(#product-light)"/><ellipse cx="38" cy="100" rx="10" ry="16" fill="#f8fafc" stroke="#64748b" stroke-width="4"/><ellipse cx="38" cy="100" rx="4" ry="8" fill="#526174"/>
+    </symbol>
+    <symbol id="product-ms-ss-sheets" viewBox="0 0 240 150">
+      <path d="m35 78 132-32 48 22-132 34z" fill="url(#product-light)"/><path d="m35 78 48 24v11L35 89z" fill="#64748b"/><path d="m83 102 132-34v11L83 113z" fill="#475569"/>
+      <path d="m35 57 132-32 48 22-132 34z" fill="url(#product-steel)"/><path d="m35 57 48 24v10L35 67z" fill="#94a3b8"/><path d="m83 81 132-34v10L83 91z" fill="#64748b"/>
+      <path d="m49 39 118-29 48 22-132 33z" fill="url(#product-light)"/><path d="m83 65 132-33v10L83 75z" fill="#64748b"/>
+    </symbol>
+    <symbol id="product-steel-plates" viewBox="0 0 240 150">
+      <path d="m37 83 145-38 34 17-145 40z" fill="url(#product-light)"/><path d="m37 83 34 19v18L37 100z" fill="#475569"/><path d="m71 102 145-40v18L71 120z" fill="#334155"/>
+      <path d="m37 60 145-39 34 18-145 41z" fill="url(#product-steel)"/><path d="m37 60 34 20v22L37 83z" fill="#64748b"/><path d="m71 80 145-41v23L71 102z" fill="url(#product-side)"/>
+      <path d="m37 60 145-39 34 18-145 41z" fill="none" stroke="#f8fafc" stroke-width="2"/>
+    </symbol>
+    <symbol id="product-metal-coils" viewBox="0 0 240 150">
+      <ellipse cx="83" cy="79" rx="43" ry="48" fill="url(#product-side)"/><ellipse cx="83" cy="79" rx="27" ry="32" fill="#e8edf3" stroke="#64748b" stroke-width="5"/><ellipse cx="83" cy="79" rx="13" ry="17" fill="#64748b"/>
+      <path d="M82 31c28-2 53 16 53 46s-24 49-52 50" fill="none" stroke="url(#product-light)" stroke-width="10"/><path d="M82 42c21-1 40 13 40 35s-18 37-39 39" fill="none" stroke="#94a3b8" stroke-width="5"/>
+      <path d="m132 57 54-13 23 11-55 16z" fill="url(#product-steel)"/><path d="m154 71 55-16v27l-55 16z" fill="url(#product-side)"/>
+    </symbol>
+    <symbol id="product-slip-on-flanges" viewBox="0 0 240 150">
+      <ellipse cx="86" cy="75" rx="39" ry="53" fill="url(#product-side)"/><ellipse cx="86" cy="75" rx="27" ry="38" fill="url(#product-steel)"/><ellipse cx="86" cy="75" rx="13" ry="20" fill="#526174"/>
+      <ellipse cx="86" cy="75" rx="34" ry="47" fill="none" stroke="#e2e8f0" stroke-width="5"/>
+      <circle cx="86" cy="35" r="4" fill="#334155"/><circle cx="86" cy="115" r="4" fill="#334155"/><ellipse cx="61" cy="75" rx="4" ry="6" fill="#334155"/><ellipse cx="111" cy="75" rx="4" ry="6" fill="#334155"/>
+      <path d="M86 56h83v38H86z" fill="url(#product-light)"/><ellipse cx="169" cy="75" rx="12" ry="19" fill="#64748b"/><ellipse cx="169" cy="75" rx="5" ry="10" fill="#334155"/>
+    </symbol>
+    <symbol id="product-weld-neck-flanges" viewBox="0 0 240 150">
+      <path d="M73 40h75v70H73z" fill="url(#product-side)"/><path d="M102 49h91v52h-91z" fill="url(#product-light)"/><path d="m73 40 29 9v52l-29 9z" fill="#475569"/>
+      <ellipse cx="73" cy="75" rx="29" ry="44" fill="url(#product-steel)"/><ellipse cx="73" cy="75" rx="17" ry="29" fill="#526174"/><ellipse cx="73" cy="75" rx="10" ry="18" fill="#e8edf3"/>
+      <circle cx="73" cy="40" r="3.5" fill="#334155"/><circle cx="73" cy="110" r="3.5" fill="#334155"/><ellipse cx="53" cy="75" rx="3.5" ry="5" fill="#334155"/><ellipse cx="93" cy="75" rx="3.5" ry="5" fill="#334155"/>
+    </symbol>
+    <symbol id="product-blind-flanges" viewBox="0 0 240 150">
+      <ellipse cx="106" cy="77" rx="49" ry="58" fill="url(#product-side)"/><ellipse cx="106" cy="77" rx="42" ry="50" fill="url(#product-steel)"/><ellipse cx="106" cy="77" rx="32" ry="39" fill="url(#product-light)"/>
+      <circle cx="106" cy="36" r="5" fill="#475569"/><circle cx="106" cy="118" r="5" fill="#475569"/><ellipse cx="76" cy="77" rx="5" ry="7" fill="#475569"/><ellipse cx="136" cy="77" rx="5" ry="7" fill="#475569"/>
+      <path d="M162 54h32v46h-32z" fill="url(#product-side)"/><ellipse cx="194" cy="77" rx="12" ry="23" fill="#475569"/>
+    </symbol>
+    <symbol id="product-elbows-tees" viewBox="0 0 240 150">
+      <path d="M45 37v38c0 20 12 31 32 31h47" fill="none" stroke="#475569" stroke-width="30" stroke-linecap="square" stroke-linejoin="round"/><path d="M45 37v38c0 20 12 31 32 31h47" fill="none" stroke="url(#product-light)" stroke-width="20" stroke-linecap="square" stroke-linejoin="round"/>
+      <path d="M151 44v62M121 75h60" fill="none" stroke="#475569" stroke-width="25" stroke-linecap="square"/><path d="M151 44v62M121 75h60" fill="none" stroke="url(#product-steel)" stroke-width="17" stroke-linecap="square"/>
+      <path d="M36 28v18m18-18v18M142 35h18m-48 31h18m42 0h18m-48 35h18" stroke="#334155" stroke-width="3"/>
+    </symbol>
+    <symbol id="product-reducers" viewBox="0 0 240 150">
+      <path d="M49 49h43l70 19v24l-70 19H49z" fill="url(#product-side)"/><path d="M49 49h43v62H49z" fill="url(#product-light)"/><path d="m92 49 70 19v24l-70 19z" fill="url(#product-steel)"/>
+      <ellipse cx="49" cy="80" rx="14" ry="31" fill="#dbe3ec" stroke="#64748b" stroke-width="4"/><ellipse cx="49" cy="80" rx="7" ry="19" fill="#526174"/>
+      <ellipse cx="162" cy="80" rx="10" ry="12" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/><ellipse cx="162" cy="80" rx="5" ry="7" fill="#526174"/>
+    </symbol>
+    <symbol id="product-angles" viewBox="0 0 240 150">
+      <path d="m39 44 142-34 20 10L59 55z" fill="url(#product-light)"/><path d="m39 44 20 11v70l-20-12z" fill="#64748b"/><path d="m59 55 142-35v13L59 69z" fill="url(#product-side)"/>
+      <path d="m66 76 126-31v10L66 86z" fill="url(#product-steel)"/><path d="m66 76 15 9v37l-15-9z" fill="#475569"/><path d="m81 85 111-30v11L81 97z" fill="#64748b"/>
+    </symbol>
+    <symbol id="product-channels" viewBox="0 0 240 150">
+      <path d="m44 39 153-28v15L59 52v51l138-25v15L44 123z" fill="url(#product-steel)"/><path d="m44 39 15 13v51l-15 20z" fill="#475569"/>
+      <path d="m59 52 138-26v15L59 67z" fill="#f1f5f9"/><path d="m59 90 138-25v15L59 106z" fill="#64748b"/>
+      <path d="m197 26 15 9v51l-15 9z" fill="#334155"/>
+    </symbol>
+    <symbol id="product-beams" viewBox="0 0 240 150">
+      <path d="m43 31 137-20 24 12-137 21z" fill="url(#product-light)"/><path d="m67 44 137-21v13L67 58z" fill="#64748b"/>
+      <path d="m67 44 24 14v42L67 88z" fill="url(#product-side)"/><path d="m91 58 113-22v13L91 72z" fill="url(#product-steel)"/>
+      <path d="m67 88 24 12 113-20v13L67 116z" fill="#475569"/><path d="m43 103 137-24 24 14-137 25z" fill="url(#product-light)"/>
+    </symbol>
+    <symbol id="product-fasteners" viewBox="0 0 240 150">
+      <path d="m48 43 18-15 18 15-7 9v49H55V52z" fill="url(#product-steel)"/><path d="m48 43 18 10v48H55V52z" fill="#64748b"/><path d="M62 50h12v54H62z" fill="url(#product-light)"/><path d="M62 58h12m-12 9h12m-12 9h12m-12 9h12" stroke="#475569" stroke-width="2"/>
+      <path d="m121 53 13-12 13 12-5 7v38h-16V60z" fill="url(#product-side)"/><path d="M142 60h56v17h-56z" fill="url(#product-light)"/><path d="M153 60v17m11-17v17m11-17v17m11-17v17" stroke="#64748b" stroke-width="2"/>
+    </symbol>
+    <symbol id="product-metal-accessories" viewBox="0 0 240 150">
+      <path d="m42 49 91-25 34 16-92 26z" fill="url(#product-light)"/><path d="m42 49 33 17v13L42 61z" fill="#64748b"/><path d="m75 66 92-26v14L75 80z" fill="#475569"/>
+      <path d="m59 91 71-20 38 20-72 20z" fill="url(#product-steel)"/><path d="m59 91 37 20v14L59 105z" fill="#526174"/><path d="m96 111 72-20v14l-72 20z" fill="#334155"/>
+      <path d="M181 40h16v68h-16z" fill="url(#product-light)"/><path d="m175 40 14-10 14 10-6 7v51h-16V47z" fill="#64748b"/>
+    </symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.3L3 20l1.2-4.9a8.4 8.4 0 1 1 16.3-3.5z"/><path d="M8.2 8.1c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .6.5.8 1.3 1.5 2.2 1.9.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-.8-.2-1.8-.6-3-1.6-1.4-1.2-2.3-2.7-2.6-3.5-.3-.8 0-1.7.5-2.4z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Santosh Metal India home"><img class="brand-logo" src="assets/santosh-metal-india-logo.png" alt=""></a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li><li><a href="#products">Products</a></li><li><a href="#about">About Us</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-primary" type="button" data-open-inquiry>Quick Inquiry <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Your trusted metal supply partner</span>
+          <h1>Reliable Steel &amp; Metal Supply for <span>Every Industrial Need</span></h1>
+          <p>From rods, pipes and sheets to flanges, fittings and custom grades—source the materials that keep your projects moving.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Explore Products <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline general-whatsapp" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Inquire on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="Our service strengths">
+      <div class="container trust-items">
+        <div class="trust-item"><span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>Pan-India Supply</div>
+        <div class="trust-item"><span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Quality-Tested Material</div>
+        <div class="trust-item"><span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>Ready Stock Options</div>
+        <div class="trust-item"><span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Fast Dispatch</div>
+      </div>
+    </div>
+
+    <section class="section catalog" id="products">
+      <div class="container">
+        <div class="catalog-head">
+          <div><p class="section-kicker">Product range</p><h2 class="section-heading">Materials Made to Move Industry Forward</h2><p class="section-copy">Browse our core product range, filter by category, or search for the material your project needs. Tell us your grade and dimensions for a tailored quote.</p></div>
+        </div>
+        <div class="catalog-controls">
+          <div class="filter-list" id="categoryFilters" role="group" aria-label="Filter products by category"></div>
+          <label class="search-wrap"><span class="sr-only">Search products</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input class="search-input" id="productSearch" type="search" placeholder="Search products, grades or materials..." autocomplete="off"></label>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="about-top">
+          <div><p class="section-kicker">Why Santosh Metal India</p><h2 class="section-heading">A Dependable Partner for Every Order</h2><p class="section-copy">We make industrial sourcing simpler with a broad product selection, dependable quality and responsive service from enquiry to dispatch.</p></div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-range"/></svg></span><h3>Wide Product Range</h3><p>One source for essential metals, piping products, structural sections and accessories.</p></article>
+          <article class="feature-card"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Grades &amp; Quality Focus</h3><p>Clear grade discussions and quality-conscious sourcing for your application requirements.</p></article>
+          <article class="feature-card"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span><h3>Competitive Pricing</h3><p>Responsive quotations designed around your specifications and order quantities.</p></article>
+          <article class="feature-card"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span><h3>On-Time Delivery</h3><p>Efficient coordination to help keep your procurement and project schedule on track.</p></article>
+        </div>
+        <div class="industry-strip"><span class="industry-title">Industries we serve</span><span class="industry-tag">Construction</span><span class="industry-tag">Fabrication</span><span class="industry-tag">Oil &amp; Gas</span><span class="industry-tag">Manufacturing</span><span class="industry-tag">Infrastructure</span><span class="industry-tag">Automotive</span></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-head"><p class="section-kicker">Contact &amp; enquiry</p><h2 class="section-heading">Let’s Talk About Your Requirement</h2><p class="section-copy">Share a few details and our team can follow up with the right product information and a quote.</p></div>
+        <div class="contact-layout">
+          <aside class="contact-card">
+            <h3>Santosh Metal India</h3><p>Ready to help with your next material requirement.</p>
+            <ul class="contact-detail-list">
+              <li class="contact-detail"><span class="detail-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><div><strong>Phone</strong><a class="business-phone" href="#"></a></div></li>
+              <li class="contact-detail"><span class="detail-icon"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><div><strong>WhatsApp</strong><a class="business-whatsapp" href="#" target="_blank" rel="noopener noreferrer"></a></div></li>
+              <li class="contact-detail"><span class="detail-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>Email</strong><a class="business-email" href="#"></a></div></li>
+              <li class="contact-detail"><span class="detail-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Business address</strong><span class="business-address"></span></div></li>
+              <li class="contact-detail"><span class="detail-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong>Working hours</strong><span class="business-hours"></span></div></li>
+            </ul>
+          </aside>
+          <div class="contact-form-card">
+            <h3 class="form-heading">Send an enquiry</h3><p class="form-subheading">Select a product and tell us what you’re looking for.</p>
+            <form class="inquiry-form" id="contactForm" data-form-context="contact">
+              <div class="form-grid">
+                <div class="field field-full"><label for="contactProduct">Product <span class="required-mark">*</span></label><select id="contactProduct" name="product" required></select></div>
+                <div class="field"><label for="contactGrade">Material / grade</label><input id="contactGrade" name="grade" placeholder="e.g. SS 304, MS, GI"></div>
+                <div class="field"><label for="contactSize">Size / dimensions</label><input id="contactSize" name="size" placeholder="e.g. 25 mm dia, 6 m length"></div>
+                <div class="field"><label for="contactQuantity">Quantity &amp; unit</label><input id="contactQuantity" name="quantity" placeholder="e.g. 500 kg, 20 pcs"></div>
+                <div class="field"><label for="contactName">Full name / company <span class="required-mark">*</span></label><input id="contactName" name="name" autocomplete="name" required placeholder="Your name or company"></div>
+                <div class="field"><label for="contactPhone">Phone number <span class="required-mark">*</span></label><input id="contactPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+91..."></div>
+                <div class="field field-full"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
+                <div class="field field-full"><label for="contactNotes">Additional notes / delivery location</label><textarea id="contactNotes" name="notes" placeholder="Share specifications, delivery city or any other details"></textarea></div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-whatsapp" type="submit" name="channel" value="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send via WhatsApp</button>
+                <button class="btn btn-light" type="submit" name="channel" value="email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send via Email</button>
+              </div>
+              <button class="btn btn-light copy-button" type="button" style="width:100%;margin-top:9px"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy Inquiry Details</button>
+              <p class="form-footnote">Submitting opens WhatsApp or your email app with the enquiry details ready to send.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="Santosh Metal India home"><span class="footer-logo-plate"><img class="brand-logo" src="assets/santosh-metal-india-logo.png" alt=""></span></a>
+        <p>Your trusted partner for steel and metal products—supporting projects across India with quality-focused sourcing and dependable service.</p>
+      </div>
+      <div class="footer-col"><h3>Quick links</h3><ul><li><a href="#home">Home</a></li><li><a href="#products">Our products</a></li><li><a href="#about">About us</a></li><li><a href="#contact">Contact &amp; enquiry</a></li></ul></div>
+      <div class="footer-col"><h3>Product categories</h3><ul id="footerCategories"></ul></div>
+      <div class="footer-col"><h3>Get in touch</h3><ul><li><a class="business-phone" href="#"></a></li><li><a class="business-email" href="#"></a></li><li><span class="business-address"></span></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Santosh Metal India. All rights reserved.</span><span>Reliable materials. Stronger outcomes.</span></div>
+  </footer>
+
+  <a class="floating-wa general-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat with Santosh Metal India on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+
+  <div class="modal-backdrop" id="inquiryBackdrop" hidden>
+    <section class="inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <div class="modal-head">
+        <div><p class="section-kicker">Product enquiry</p><h2 class="modal-title" id="modalTitle">Tell Us What You Need</h2><p id="modalDescription" class="sr-only">Complete the form, then choose WhatsApp, email, or copy your enquiry details.</p></div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close inquiry form"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <form class="inquiry-form modal-form" id="modalForm" data-form-context="modal">
+        <div class="form-grid">
+          <div class="field field-full"><label for="modalProduct">Selected product <span class="required-mark">*</span></label><select id="modalProduct" name="product" required></select></div>
+          <div class="field"><label for="modalGrade">Material / grade</label><input id="modalGrade" name="grade" placeholder="e.g. SS 304, MS, GI"></div>
+          <div class="field"><label for="modalSize">Size / dimensions</label><input id="modalSize" name="size" placeholder="e.g. 25 mm dia, 6 m length"></div>
+          <div class="field"><label for="modalQuantity">Quantity &amp; unit</label><input id="modalQuantity" name="quantity" placeholder="e.g. 500 kg, 20 pcs"></div>
+          <div class="field"><label for="modalName">Full name / company <span class="required-mark">*</span></label><input id="modalName" name="name" autocomplete="name" required placeholder="Your name or company"></div>
+          <div class="field"><label for="modalPhone">Phone number <span class="required-mark">*</span></label><input id="modalPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+91..."></div>
+          <div class="field field-full"><label for="modalEmail">Email address</label><input id="modalEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
+          <div class="field field-full"><label for="modalNotes">Additional notes / delivery location</label><textarea id="modalNotes" name="notes" placeholder="Share specifications, delivery city or any other details"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-whatsapp" type="submit" name="channel" value="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send via WhatsApp</button>
+          <button class="btn btn-light" type="submit" name="channel" value="email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send via Email</button>
+        </div>
+        <button class="btn btn-light copy-button" type="button" style="width:100%;margin-top:9px"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy Inquiry Details</button>
+        <p class="modal-help">Your details are used only to prepare this enquiry on your device.</p>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /*
+     * BUSINESS + CATALOG CONFIGURATION
+     * Update these values and the PRODUCTS list to maintain contact details and stock range.
+     */
+    const BUSINESS = {
+      COMPANY_NAME: "Santosh Metal India",
+      PHONE_NUMBER: "+91 8696756530",
+      WHATSAPP_NUMBER: "918696756530",
+      EMAIL: "okharam8@gmail.com",
+      ADDRESS: "110/112, Laxmi Building, Shop No. 8, 2nd Kumbarwada, Sant Sena Maharaja Marg, Girgaon, Mumbai, Maharashtra 400004",
+      WORKING_HOURS: "Indian Standard Time (IST)"
+    };
+
+    const PRODUCTS = [
+      { name: "Round Rods", category: "Rods & Bars", image: "https://images.unsplash.com/photo-1763926025477-423847028860?auto=format&fit=crop&w=800&q=80", imageAlt: "Long metal rods stocked at a Mumbai metal-cutting facility", description: "Precision round bars for machining, fabrication and general engineering.", grades: ["MS", "SS 304/316", "Alloy Steel"] },
+      { name: "Square Bars", category: "Rods & Bars", image: "https://images.unsplash.com/photo-1763926025678-95d196d0ab28?auto=format&fit=crop&w=800&q=80", imageAlt: "Metal rods stacked on industrial shelving", description: "Strong, versatile square sections for fabrication and structural use.", grades: ["MS", "SS", "Alloy Steel"] },
+      { name: "Hex Bars", category: "Rods & Bars", image: "https://images.unsplash.com/photo-1763926025680-7966e45e48f5?auto=format&fit=crop&w=800&q=80", imageAlt: "Metal rods stored in warehouse shelving", description: "Hexagonal bars for fasteners, turned components and precision parts.", grades: ["SS 304/316", "MS", "Brass"] },
+      { name: "Seamless Pipes", category: "Pipes & Tubes", image: "https://images.unsplash.com/photo-1605600659873-d808a13e4d2a?auto=format&fit=crop&w=800&q=80", imageAlt: "Steel pipes strapped together at a construction site", description: "Seamless pipe options for pressure, process and industrial applications.", grades: ["Carbon Steel", "Alloy Steel", "SS"] },
+      { name: "ERW Pipes", category: "Pipes & Tubes", image: "https://images.unsplash.com/photo-1620203853151-496c7228306c?auto=format&fit=crop&w=800&q=80", imageAlt: "Industrial metal pipes and valves in a factory", description: "Electric resistance welded pipes for structural and utility requirements.", grades: ["MS", "GI", "SS"] },
+      { name: "Stainless Steel Tubes", category: "Pipes & Tubes", image: "https://images.unsplash.com/photo-1539186607619-df476afe6ff1?auto=format&fit=crop&w=800&q=80", imageAlt: "Industrial pipework mounted on a metal structure", description: "Stainless tubing in a range of grades for process and fabrication use.", grades: ["SS 304", "SS 316", "SS 202"] },
+      { name: "MS / SS Sheets", category: "Sheets & Plates", image: "https://images.unsplash.com/photo-1501166222995-ff31c7e93cef?auto=format&fit=crop&w=800&q=80", imageAlt: "Close-up of a patterned steel sheet", description: "Sheet metal for fabrication, enclosures, equipment and general use.", grades: ["MS", "SS 304/316", "GI"] },
+      { name: "Steel Plates", category: "Sheets & Plates", image: "https://images.unsplash.com/photo-1755926913774-6949aac299d0?auto=format&fit=crop&w=800&q=80", imageAlt: "Industrial steel surface with visible processing marks", description: "Flat plate products for heavy fabrication, structures and machinery.", grades: ["MS", "Carbon Steel", "Alloy Steel"] },
+      { name: "Metal Coils", category: "Sheets & Plates", image: "https://images.unsplash.com/photo-1697698532634-ea59b636ccea?auto=format&fit=crop&w=800&q=80", imageAlt: "Large steel coils lined up inside a warehouse", description: "Coil supply for processing, forming and high-volume manufacturing.", grades: ["MS", "SS", "GI"] },
+      { name: "Slip-On Flanges", category: "Flanges & Fittings", image: "https://images.unsplash.com/photo-1538474705339-e87de81450e8?auto=format&fit=crop&w=800&q=80", imageAlt: "Industrial pipes joined with bolted metal flanges", description: "Slip-on flange options for piping systems and general process service.", grades: ["Carbon Steel", "SS 304/316", "Alloy Steel"] },
+      { name: "Weld Neck Flanges", category: "Flanges & Fittings", image: "https://images.unsplash.com/photo-1642797735471-3e90055c5ff9?auto=format&fit=crop&w=800&q=80", imageAlt: "Industrial metal pipes and brass fittings", description: "Butt-weld flange solutions for demanding piping applications.", grades: ["Carbon Steel", "SS 304/316", "Alloy Steel"] },
+      { name: "Blind Flanges", category: "Flanges & Fittings", image: "https://images.unsplash.com/photo-1602223114290-ba6de2938acc?auto=format&fit=crop&w=800&q=80", imageAlt: "Close-up of a curved metal component with a threaded opening", description: "Blind flange products for closing and isolating pipe ends.", grades: ["MS", "SS", "Carbon Steel"] },
+      { name: "Elbows & Tees", category: "Flanges & Fittings", image: "https://images.unsplash.com/photo-1589870446935-ce8bc41685b8?auto=format&fit=crop&w=800&q=80", imageAlt: "Brass pipe fittings arranged together", description: "Pipe elbows and tees for directional changes and branch connections.", grades: ["MS", "SS 304/316", "Alloy Steel"] },
+      { name: "Reducers", category: "Flanges & Fittings", image: "https://images.unsplash.com/photo-1649956739904-9b5e3618c626?auto=format&fit=crop&w=800&q=80", imageAlt: "Metal pipes fixed along an industrial brick wall", description: "Concentric and eccentric reducer options for pipe transitions.", grades: ["Carbon Steel", "SS", "Alloy Steel"] },
+      { name: "Angles", category: "Structural Steel", image: "https://images.unsplash.com/photo-1651890318280-c5e35ef92f85?auto=format&fit=crop&w=800&q=80", imageAlt: "Stacked grey steel angle bars", description: "Structural angle sections for frames, supports and fabrication.", grades: ["MS", "Stainless Steel", "Aluminum"] },
+      { name: "Channels", category: "Structural Steel", image: "https://images.unsplash.com/photo-1702388247780-fedec1db0b5d?auto=format&fit=crop&w=800&q=80", imageAlt: "Stack of dark steel channel sections", description: "Channel sections for structural, infrastructure and engineering work.", grades: ["MS", "Carbon Steel", "Stainless Steel"] },
+      { name: "Beams", category: "Structural Steel", image: "https://images.unsplash.com/photo-1609627016501-b862497c7294?auto=format&fit=crop&w=800&q=80", imageAlt: "Steel girders forming an industrial structure", description: "Beam sections for construction, industrial structures and infrastructure.", grades: ["MS", "Carbon Steel"] },
+      { name: "Fasteners", category: "Fasteners & Accessories", image: "https://images.unsplash.com/photo-1613945831677-383c19ad7721?auto=format&fit=crop&w=800&q=80", imageAlt: "A pile of metal screws and fasteners", description: "Bolts, nuts and related hardware for industrial assembly requirements.", grades: ["SS 304/316", "MS", "Brass"] },
+      { name: "Metal Accessories", category: "Fasteners & Accessories", image: "https://images.unsplash.com/photo-1701788607416-f1b5dd5a09ec?auto=format&fit=crop&w=800&q=80", imageAlt: "Galvanized steel corner braces stacked together", description: "Supporting metal accessories for maintenance and project procurement.", grades: ["GI", "Copper", "Aluminum"] }
+    ];
+
+    const CATEGORIES = ["All", ...new Set(PRODUCTS.map(product => product.category))];
+    const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+    const waDigits = BUSINESS.WHATSAPP_NUMBER.replace(/\D/g, "");
+    const phoneHref = `tel:${BUSINESS.PHONE_NUMBER.replace(/[^\d+]/g, "")}`;
+    let activeCategory = "All";
+    let toastTimer;
+    let lastFocusedElement;
+
+    function populateBusinessDetails() {
+      document.querySelectorAll(".business-phone").forEach(link => { link.href = phoneHref; link.textContent = BUSINESS.PHONE_NUMBER; });
+      document.querySelectorAll(".business-email").forEach(link => { link.href = `mailto:${BUSINESS.EMAIL}`; link.textContent = BUSINESS.EMAIL; });
+      document.querySelectorAll(".business-whatsapp").forEach(link => {
+        link.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(`Hello ${BUSINESS.COMPANY_NAME}, I would like to make a general enquiry.`)}`;
+        link.textContent = BUSINESS.PHONE_NUMBER;
+      });
+      document.querySelectorAll(".business-address").forEach(node => { node.textContent = BUSINESS.ADDRESS; });
+      document.querySelectorAll(".business-hours").forEach(node => { node.textContent = BUSINESS.WORKING_HOURS; });
+      document.querySelectorAll(".general-whatsapp").forEach(link => {
+        link.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(`Hello ${BUSINESS.COMPANY_NAME}, I would like to make a general enquiry about your steel and metal products.`)}`;
+      });
+    }
+
+    function renderCategories() {
+      const wrapper = document.getElementById("categoryFilters");
+      wrapper.innerHTML = CATEGORIES.map(category =>
+        `<button class="filter-btn" type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === activeCategory}">${escapeHtml(category)}</button>`
+      ).join("");
+      document.getElementById("footerCategories").innerHTML = CATEGORIES.slice(1).map(category =>
+        `<li><a href="#products" data-footer-category="${escapeHtml(category)}">${escapeHtml(category)}</a></li>`
+      ).join("");
+    }
+
+    function renderProductOptions() {
+      const options = `<option value="">Select a product</option>` + PRODUCTS.map(product =>
+        `<option value="${escapeHtml(product.name)}">${escapeHtml(product.name)}</option>`
+      ).join("");
+      document.querySelectorAll('select[name="product"]').forEach(select => { select.innerHTML = options; });
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("productSearch").value.trim().toLowerCase();
+      const products = PRODUCTS.filter(product => {
+        const categoryMatches = activeCategory === "All" || product.category === activeCategory;
+        const searchMatches = `${product.name} ${product.category} ${product.description} ${product.grades.join(" ")}`.toLowerCase().includes(query);
+        return categoryMatches && searchMatches;
+      });
+      const grid = document.getElementById("productGrid");
+      if (!products.length) {
+        grid.innerHTML = `<div class="empty-state"><strong>No matching products found</strong>Try another product name, grade or category.</div>`;
+        return;
+      }
+      grid.innerHTML = products.map(product => `
+        <article class="product-card">
+          <div class="product-art"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.imageAlt)}" loading="lazy" decoding="async"><span class="product-category">${escapeHtml(product.category)}</span></div>
+          <div class="product-info">
+            <h3>${escapeHtml(product.name)}</h3>
+            <p>${escapeHtml(product.description)}</p>
+            <div class="grade-list" aria-label="Available materials">${product.grades.map(grade => `<span class="grade-badge">${escapeHtml(grade)}</span>`).join("")}</div>
+            <button class="btn btn-light" type="button" data-product-inquiry="${escapeHtml(product.name)}">Inquire for This Item ${icon("i-arrow")}</button>
+          </div>
+        </article>`).join("");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function openInquiry(productName = "") {
+      const backdrop = document.getElementById("inquiryBackdrop");
+      const select = document.getElementById("modalProduct");
+      select.value = productName;
+      lastFocusedElement = document.activeElement;
+      backdrop.hidden = false;
+      document.body.classList.add("modal-open");
+      document.getElementById("modalClose").focus();
+    }
+
+    function closeInquiry() {
+      const backdrop = document.getElementById("inquiryBackdrop");
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
+    }
+
+    function getFormDetails(form) {
+      const data = new FormData(form);
+      const value = name => String(data.get(name) || "").trim();
+      return {
+        product: value("product"),
+        grade: value("grade"),
+        size: value("size"),
+        quantity: value("quantity"),
+        name: value("name"),
+        phone: value("phone"),
+        email: value("email"),
+        notes: value("notes")
+      };
+    }
+
+    function formatInquiry(details) {
+      const lines = [
+        `Hello ${BUSINESS.COMPANY_NAME}, I would like to inquire about:`,
+        "",
+        `Product: ${details.product}`,
+        `Material / Grade: ${details.grade || "Not specified"}`,
+        `Size / Dimensions: ${details.size || "Not specified"}`,
+        `Quantity: ${details.quantity || "Not specified"}`,
+        `Name / Company: ${details.name}`,
+        `Phone: ${details.phone}`,
+        `Email: ${details.email || "Not provided"}`,
+        `Additional Notes / Delivery Location: ${details.notes || "None"}`
+      ];
+      return lines.join("\n");
+    }
+
+    async function copyInquiry(form) {
+      if (!form.reportValidity()) return;
+      const text = formatInquiry(getFormDetails(form));
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Inquiry details copied to clipboard.");
+      } catch (error) {
+        const fallback = document.createElement("textarea");
+        fallback.value = text;
+        fallback.setAttribute("readonly", "");
+        fallback.style.position = "fixed";
+        fallback.style.opacity = "0";
+        document.body.appendChild(fallback);
+        fallback.select();
+        const copied = document.execCommand("copy");
+        fallback.remove();
+        if (!copied) {
+          showToast("Could not copy automatically. Please select and copy your inquiry details.");
+          return;
+        }
+        showToast("Inquiry details copied to clipboard.");
+      }
+    }
+
+    function submitInquiry(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const details = getFormDetails(form);
+      const channel = event.submitter ? event.submitter.value : "whatsapp";
+      const body = formatInquiry(details);
+      if (channel === "email") {
+        const subject = `Inquiry for ${details.product} - ${BUSINESS.COMPANY_NAME}`;
+        window.location.href = `mailto:${BUSINESS.EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      const url = `https://wa.me/${waDigits}?text=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.addEventListener("click", event => {
+      const filter = event.target.closest("[data-category]");
+      if (filter) {
+        activeCategory = filter.dataset.category;
+        renderCategories();
+        renderProducts();
+        return;
+      }
+      const productButton = event.target.closest("[data-product-inquiry]");
+      if (productButton) {
+        openInquiry(productButton.dataset.productInquiry);
+        return;
+      }
+      const footerCategory = event.target.closest("[data-footer-category]");
+      if (footerCategory) {
+        activeCategory = footerCategory.dataset.footerCategory;
+        renderCategories();
+        renderProducts();
+      }
+      if (event.target.closest("[data-open-inquiry]")) openInquiry();
+      if (event.target.closest("#modalClose")) closeInquiry();
+      if (event.target === document.getElementById("inquiryBackdrop")) closeInquiry();
+      const copyButton = event.target.closest(".copy-button");
+      if (copyButton) copyInquiry(copyButton.closest("form"));
+      if (event.target.closest("#menuToggle")) {
+        const toggle = document.getElementById("menuToggle");
+        const nav = document.getElementById("navLinks");
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        toggle.setAttribute("aria-label", expanded ? "Open navigation menu" : "Close navigation menu");
+        nav.classList.toggle("open", !expanded);
+      }
+      if (event.target.closest("#navLinks a")) {
+        document.getElementById("navLinks").classList.remove("open");
+        document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+        document.getElementById("menuToggle").setAttribute("aria-label", "Open navigation menu");
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeInquiry();
+      if (event.key === "Tab" && !document.getElementById("inquiryBackdrop").hidden) {
+        const modal = document.querySelector(".inquiry-modal");
+        const focusable = [...modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+
+    document.getElementById("productSearch").addEventListener("input", renderProducts);
+    document.querySelectorAll(".inquiry-form").forEach(form => form.addEventListener("submit", submitInquiry));
+    populateBusinessDetails();
+    renderCategories();
+    renderProductOptions();
+    renderProducts();
+  </script>
+</body>
+</html>
