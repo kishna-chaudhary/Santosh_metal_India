@@ -2,6 +2,10 @@
 
 Responsive B2B steel and metal product portfolio with product inquiries via WhatsApp and EmailJS.
 
+## Deployment
+
+The workflow in `.github/workflows/deploy-pages.yml` deploys the static site to GitHub Pages whenever changes are pushed to `main`. Set the repository's Pages source to **GitHub Actions**. The project site URL is `https://kishna-chaudhary.github.io/Santosh_metal_India/`.
+
 ## Email inquiries
 
 The inquiry forms send email directly from the page through the EmailJS REST API; they do not open Gmail or another email app. EmailJS settings are in the `EMAILJS` configuration object in `index.html`.
