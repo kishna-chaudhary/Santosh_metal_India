@@ -4,7 +4,9 @@ Responsive B2B steel and metal product portfolio with product inquiries via What
 
 ## Deployment
 
-The workflow in `.github/workflows/deploy-pages.yml` deploys the static site to GitHub Pages whenever changes are pushed to `main`. Set the repository's Pages source to **GitHub Actions**. The project site URL is `https://kishna-chaudhary.github.io/Santosh_metal_India/`.
+Production site: https://santosh-metal-india.vercel.app/
+
+Deploy updates from the repository root with `vercel deploy --prod --yes --project santosh-metal-india`. The Vercel project is currently deployed from local source; automatic deployments on GitHub pushes require connecting the GitHub repository in Vercel.
 
 ## Email inquiries
 
@@ -17,4 +19,4 @@ Configure the EmailJS template (`template_fc3r05a`) with:
 - **Reply To:** `{{reply_to}}`
 - **Message body:** `{{message}}`
 
-The message includes the product, grade, dimensions, quantity, customer name and phone, optional email, and delivery notes. Keep the EmailJS Public Key in the page configuration (it is intended for browser use); never add an email password or private API key. Restrict allowed origins in EmailJS to the deployed site domain.
+The message includes the product, grade, dimensions, quantity, customer name and phone, optional email, and delivery notes. Keep the EmailJS Public Key in the page configuration (it is intended for browser use); never add an email password or private API key. Restrict allowed origins in EmailJS to `https://santosh-metal-india.vercel.app` and any future custom domain.
